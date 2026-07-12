@@ -9,7 +9,7 @@ import RecipeModal from "../../components/recipeModal/RecipeModal";
 
 import {
   getRecipes,
-  getTags,
+  getTags, 
   searchRecipes,
   getRecipesByTag,
 } from "../../services/RecipeApi";
@@ -35,10 +35,7 @@ export default function Home() {
 
   const limit = 12;
 
-  useEffect(() => {
-    loadRecipes();
-    loadTags();
-  }, [page]);
+  
 
   const loadRecipes = async () => {
     const skip =
@@ -62,6 +59,24 @@ export default function Home() {
     setTags(res.data);
   };
 
+  useEffect(() => {
+      const loadRecipes = async () => {
+    const skip =
+      (page - 1) * limit;
+
+    const res =
+      await getRecipes(
+        limit,
+        skip
+      );
+
+    setRecipes(
+      res.data.recipes
+    );
+  };
+  loadRecipes();
+    loadTags();
+  }, [page, ]);
   const handleSearch = async (
     e
   ) => {
